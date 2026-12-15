@@ -61,7 +61,7 @@ interface TopBarProps {
   onOpenModal: (modal: 'shortcuts' | 'about' | 'project-settings') => void;
 }
 
-type MenuKey = 'file' | 'edit' | 'create' | 'view' | 'project' | 'tools' | 'window' | 'help';
+type MenuKey = 'file' | 'edit' | 'create' | 'view' | 'project' | 'tools' | 'help';
 
 const WORKSPACES: { id: WorkspaceMode; label: string }[] = [
   { id: 'create', label: 'Create' },
@@ -138,6 +138,8 @@ export const TopBar: React.FC<TopBarProps> = ({
     setTimeout(() => setSaveFlash(false), 1200);
   };
 
+  // Keep the menu bar deliberately small: everyday actions are grouped by intent.
+  // Window visibility and workspace arrangement live together under View.
   const menuDefs: Record<
     MenuKey,
     { label: string; items: { label: string; shortcut?: string; action: () => void; disabled?: boolean }[] }
@@ -147,7 +149,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       items: [
         { label: 'New Blank Project', shortcut: 'Alt+N', action: onNewBlankProject },
         { label: 'Load Starter Demo', action: onLoadStarterDemo },
-        { label: 'Save to Browser Storage', shortcut: 'Ctrl+S', action: handleSave },
+        { label: 'Save Project', shortcut: 'Ctrl+S', action: handleSave },
         { label: 'Export Project JSON', action: onExportJson },
         { label: 'Import Project JSON...', action: onImportJsonClick },
         { label: 'Project Settings...', action: () => onOpenModal('project-settings') },
@@ -175,18 +177,27 @@ export const TopBar: React.FC<TopBarProps> = ({
       items: [
         { label: `${layout.showBrowser ? 'Hide' : 'Show'} Browser`, shortcut: 'B', action: () => onToggleLayoutPanel('browser') },
         { label: `${layout.showInspector ? 'Hide' : 'Show'} Inspector`, shortcut: 'I', action: () => onToggleLayoutPanel('inspector') },
-        { label: `${layout.showBottomPanel ? 'Hide' : 'Show'} Bottom Dock`, action: () => onToggleLayoutPanel('bottom') },
+        { label: `${layout.showBottomPanel ? 'Hide' : 'Show'} Editor Dock`, action: () => onToggleLayoutPanel('bottom') },
         { label: 'Open Piano Roll', action: () => onSetBottomTab('piano-roll') },
         { label: 'Open Step Sequencer', action: () => onSetBottomTab('step-sequencer') },
         { label: 'Open Mixer', action: () => onSetBottomTab('mixer') },
+        { label: 'Vocal Studio', action: () => onSetBottomTab('vocal-preview') },
+        { label: 'Capture & Convert', action: () => onSetBottomTab('capture-preview') },
+        { label: '— Workspaces —', action: () => undefined, disabled: true },
+        { label: 'Create Workspace', action: () => onSetWorkspace('create') },
+        { label: 'Arrange Workspace', action: () => onSetWorkspace('arrange') },
+        { label: 'Record Workspace', action: () => onSetWorkspace('record') },
+        { label: 'Mix Workspace', action: () => onSetWorkspace('mix') },
+        { label: 'Master Workspace', action: () => onSetWorkspace('master') },
+        { label: 'Reset Workspace Layout', action: onResetLayout },
       ],
     },
     project: {
       label: 'Project',
       items: [
         { label: 'Project Notes & Settings...', action: () => onOpenModal('project-settings') },
-        { label: `Tempo: ${project.tempo} BPM (+5)`, action: () => onSetTempo(project.tempo + 5) },
-        { label: `Tempo: ${project.tempo} BPM (-5)`, action: () => onSetTempo(project.tempo - 5) },
+        { label: `Increase Tempo (+5): ${project.tempo} BPM`, action: () => onSetTempo(project.tempo + 5) },
+        { label: `Decrease Tempo (-5): ${project.tempo} BPM`, action: () => onSetTempo(project.tempo - 5) },
       ],
     },
     tools: {
@@ -195,16 +206,6 @@ export const TopBar: React.FC<TopBarProps> = ({
         { label: 'Vocal Studio & Choir Builder (Preview)', action: () => onSetBottomTab('vocal-preview') },
         { label: 'Plugin Capture & Convert (Preview)', action: () => onSetBottomTab('capture-preview') },
         { label: 'Search All Commands...', shortcut: 'Ctrl+K', action: onOpenCommandPalette },
-      ],
-    },
-    window: {
-      label: 'Window',
-      items: [
-        { label: 'Create Workspace', action: () => onSetWorkspace('create') },
-        { label: 'Arrange Workspace', action: () => onSetWorkspace('arrange') },
-        { label: 'Mix Workspace', action: () => onSetWorkspace('mix') },
-        { label: 'Master Workspace', action: () => onSetWorkspace('master') },
-        { label: 'Reset Panel Layout', action: onResetLayout },
       ],
     },
     help: {
