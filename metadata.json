@@ -1,0 +1,6 @@
+{
+  "name": "Grape Studio",
+  "description": "Cross-platform digital audio workstation prototype for sequencing, arrangement, mixing, and vocal production.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

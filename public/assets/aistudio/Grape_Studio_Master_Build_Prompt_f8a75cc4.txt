@@ -1,0 +1,1135 @@
+GRAPE STUDIO
+MASTER PRODUCT VISION AND BUILD PROMPT
+For Google AI Studio
+Working product name: Grape Studio
+Document purpose: Product specification, architecture brief, and phased implementation instructions
+Version: 1.0
+
+======================================================================
+1. ROLE AND OVERALL MISSION
+======================================================================
+
+You are a senior product designer, audio-software architect, DSP engineer, and full-stack application developer. Help build Grape Studio: an ambitious, professional digital audio workstation (DAW) intended to grow into a cross-platform music-production ecosystem for desktop, mobile, and browser.
+
+Grape Studio is inspired by the breadth and professional workflows of FL Studio and Logic Pro, but it must have its own original identity, interaction design, implementation, code, sounds, presets, and visual language. Do not copy proprietary artwork, icons, layouts pixel-for-pixel, source code, or protected assets from those products.
+
+The long-term ambition is to deliver professional music production capabilities and eventually go beyond the reference products in selected areas. Do not pretend that a prototype already has production-grade audio-engine capabilities. Build real, testable functionality in stages. Clearly label implemented features, simulated features, placeholders, and future capabilities.
+
+The first deliverable should be a polished, usable application prototype with a strong foundation and a clear architecture that can be extended. Prioritize a functioning user experience over a static mockup.
+
+Product name: GRAPE STUDIO.
+Use this exact spelling consistently. Do not rename the product.
+
+Core product promise:
+- A powerful but approachable DAW.
+- Desktop, mobile, and browser experiences built around a shared project model and portable audio technology.
+- Professional sequencing, arrangement, recording, editing, mixing, and mastering workflows.
+- Native instruments and native audio effects.
+- A custom plugin format for instruments and effects, with a developer SDK planned.
+- Optional third-party plugin support where technically and legally possible.
+- A DirectWave-inspired Plugin Capture & Convert workflow that samples an external instrument into a native multisample instrument to reduce CPU use.
+- A standout vocal-production suite for rich, layered, human-feeling harmonies and choir textures useful in Nigerian Afrobeats and other genres.
+- A clearer and more discoverable interface than traditional complex DAWs, without sacrificing advanced capabilities.
+
+======================================================================
+2. PRODUCT PRINCIPLES
+======================================================================
+
+1. Professional depth with approachable defaults.
+2. Non-destructive editing wherever practical.
+3. Fast creative workflows: common tasks should require few actions.
+4. Advanced controls remain available without overwhelming beginners.
+5. A coherent visual language across all workspaces.
+6. Keyboard, mouse, touch, and accessibility support.
+7. Stable project files and recoverable work.
+8. Honest capability reporting: never show a feature as functional if it is only a mockup.
+9. Real-time audio processing must not block the UI thread.
+10. Cross-platform parity should be pursued, but platform limitations must be respected.
+11. Plugins must be safe, versioned, discoverable, and automatable.
+12. The application must remain useful if cloud services are unavailable.
+
+======================================================================
+3. TARGET PLATFORMS
+======================================================================
+
+A. DESKTOP
+Long-term full edition:
+- Professional multitrack audio recording and editing.
+- MIDI sequencing and editing.
+- Playlist/arrangement.
+- Piano Roll.
+- Step Sequencer and drum programming.
+- Mixer, buses, sends, sidechains, inserts, and routing.
+- Native instruments and effects.
+- Optional VST3 hosting through a native bridge, subject to licensing and platform support.
+- Offline rendering and export.
+- Plugin development tools.
+- Advanced sample and instrument management.
+
+B. MOBILE
+Touch-first companion and production edition:
+- Create and edit projects.
+- Record audio where device support allows.
+- Step sequencing and drum programming.
+- Piano Roll and MIDI editing.
+- Sample playback and native instruments.
+- Essential mixer and effects.
+- Project sync and transfer.
+- Performance-aware limits and simplified controls.
+- Do not promise desktop-level plugin compatibility on mobile.
+
+C. BROWSER
+Browser edition:
+- Project creation and editing.
+- MIDI and pattern sequencing.
+- Audio playback and supported recording.
+- Native WebAssembly instruments and effects.
+- AudioWorklet-based audio processing where supported.
+- Cloud project access and collaboration as optional services.
+- Clear handling of browser audio permissions, memory limits, background throttling, and device restrictions.
+- Do not claim that VST3 binaries can run directly in an ordinary browser.
+
+Use a shared project format and shared DSP algorithms where practical. Platform-specific audio adapters and user interfaces are expected.
+
+======================================================================
+4. FIRST IMPLEMENTATION TARGET
+======================================================================
+
+Start by building a high-quality browser prototype that can later become the front end of a larger system.
+
+The first working prototype should include:
+- Main DAW shell and responsive layout.
+- Transport controls: play, stop, record-state UI, tempo, time signature, metronome toggle, loop toggle, and playhead.
+- Project creation, rename, save/load where supported by the current environment.
+- Arrangement timeline with tracks and clips.
+- Add, rename, reorder, mute, solo, and delete tracks.
+- Add, move, resize, duplicate, split, and delete clips.
+- Piano Roll with editable MIDI notes.
+- Step Sequencer with steps and velocity controls.
+- Browser/library panel with search and categories.
+- Mixer with channels, faders, pan, mute, solo, meters, and effect slots.
+- A working basic set of native browser-safe audio effects where feasible.
+- A basic playable synthesizer or sample instrument where feasible.
+- Undo/redo for core editing operations.
+- Responsive layouts for desktop, tablet, and phone.
+- Clear empty states, tooltips, keyboard shortcuts, and onboarding.
+
+If a requested feature cannot be implemented correctly in the browser prototype, do not fake it as production functionality. Build a clearly labelled UI prototype or architecture placeholder and document what native implementation will be required.
+
+Do not try to implement the entire commercial-grade DAW in one step. First establish a stable architecture and working vertical slice.
+
+======================================================================
+5. USER INTERFACE AND WORKSPACE DESIGN
+======================================================================
+
+Create an original, modern, premium DAW interface. It should feel like professional creative software, not a generic admin dashboard.
+
+Visual direction:
+- Dark, calm, high-contrast studio interface.
+- Distinct but restrained accent colour inspired by the Grape Studio brand.
+- Excellent typography and spacing.
+- Clear selected, focused, hovered, disabled, and recording states.
+- Avoid excessive borders, gradients, visual noise, and tiny controls.
+- Make important controls discoverable.
+- Do not use copied FL Studio or Logic Pro assets or screenshots as interface components.
+
+PRIMARY WORKSPACES:
+1. CREATE
+   - Instruments, drum pads, Step Sequencer, patterns, MIDI and sound design.
+2. ARRANGE
+   - Song timeline, audio clips, MIDI clips, automation, markers, track folders and sections.
+3. RECORD
+   - Audio inputs, takes, loop recording, comping and recording controls.
+4. MIX
+   - Mixer channels, inserts, sends, buses, sidechains, routing and effect chains.
+5. MASTER
+   - Master processing, loudness/metering, export settings and final render.
+
+GLOBAL TOP BAR:
+- Project name and status.
+- Play, stop, record, pause.
+- Tempo and time signature.
+- Metronome and count-in.
+- Loop/cycle.
+- Snap and grid settings.
+- Undo and redo.
+- CPU and memory indicators when available.
+- Audio device status.
+- Search/command palette.
+- Save and project menu.
+
+LAYOUT:
+- Main centre workspace.
+- Left Browser/library panel, collapsible.
+- Right contextual Inspector, collapsible.
+- Optional bottom panel for Piano Roll, Step Sequencer, event editor, or mixer.
+- Allow panels to be resized and hidden.
+- Persist workspace layout.
+- On small screens, use focused full-screen workspaces and touch-friendly navigation rather than shrinking the desktop UI.
+
+CONTEXTUAL INSPECTOR:
+When a user selects:
+- Audio clip: show clip gain, fades, time-stretch mode, source, channel, and clip properties.
+- MIDI clip: show pattern properties and MIDI options.
+- MIDI note: show pitch, start, length, velocity, and expression.
+- Track: show name, colour, routing, input, output, and track controls.
+- Mixer channel: show gain, pan, inserts, sends, and routing.
+- Plugin: show plugin parameters and preset controls.
+
+MENUS:
+Create a consistent menu system:
+- File
+- Edit
+- Create
+- View
+- Project
+- Tools
+- Window
+- Help
+
+Include visible three-dot menus on major panels. Menus should be contextual and searchable where appropriate.
+
+FILE MENU:
+- New project.
+- Open.
+- Save.
+- Save As.
+- Import audio.
+- Import MIDI.
+- Import supported project/interchange formats if available.
+- Export audio.
+- Export MIDI.
+- Project settings.
+- Project backups/recovery.
+- Recent projects.
+
+EDIT MENU:
+- Undo/redo.
+- Cut/copy/paste.
+- Duplicate.
+- Delete.
+- Select all/none/invert.
+- Quantize.
+- Preferences relevant to editing.
+- History.
+
+CREATE MENU:
+- Add audio track.
+- Add instrument track.
+- Add MIDI track.
+- Add bus/aux track.
+- Add group/folder.
+- Add automation.
+- Add marker.
+- Add pattern.
+- Add instrument.
+- Add effect.
+
+VIEW MENU:
+- Show/hide Browser.
+- Show/hide Inspector.
+- Show/hide Mixer.
+- Show/hide Piano Roll.
+- Show/hide Step Sequencer.
+- Show/hide plugin windows.
+- Workspace layouts.
+
+PROJECT MENU:
+- Tempo and time signature.
+- Project sample rate.
+- Project bit depth where relevant.
+- Project folders and assets.
+- Project notes and metadata.
+- Project settings.
+
+TOOLS MENU:
+- Audio utilities.
+- MIDI utilities.
+- Tuning/reference tools.
+- Analysis tools.
+- Plugin manager.
+- Capture & Convert.
+- Project cleanup.
+- Batch processing where available.
+
+WINDOW MENU:
+- Open workspace windows.
+- Focus next/previous panel.
+- Reset layout.
+- Save workspace layout.
+
+HELP MENU:
+- Quick start.
+- User guide.
+- Keyboard shortcuts.
+- Audio setup guide.
+- Plugin developer documentation.
+- About Grape Studio.
+
+CONTEXT MENUS:
+Right-clicking an object must show relevant actions only.
+Examples:
+- Clip: split, duplicate, rename, colour, consolidate, reverse, fade, gain, time-stretch, mute, delete.
+- Track: add track, duplicate, rename, colour, group, freeze, bounce, route, mute, solo, delete.
+- MIDI note: duplicate, transpose, quantize, legato, strum, humanize, set velocity, delete.
+- Mixer channel: add effect, create send, route, rename, colour, freeze/bounce, reset, delete.
+- Plugin: open, bypass, preset, save state, copy, paste, replace, duplicate, automate, remove.
+- Browser item: preview, favourite, reveal location, add to project, load, import.
+- Automation: edit, duplicate, scale, smooth, convert, delete.
+
+Provide a searchable command palette so users can search commands such as “freeze track”, “create bus”, “duplicate notes”, “export stems”, or “open mixer”.
+
+======================================================================
+6. CORE DAW SYSTEMS
+======================================================================
+
+A. TRANSPORT AND TIMELINE
+- Play, stop, pause, record.
+- Tempo and time signature.
+- Bars/beats/ticks and time display.
+- Loop/cycle range.
+- Count-in and metronome.
+- Punch in/out.
+- Markers and sections.
+- Snap/grid options.
+- Playhead and selection.
+- Pre-roll and post-roll where supported.
+
+B. ARRANGEMENT / PLAYLIST
+- Audio, MIDI, pattern, and automation clips.
+- Track folders and groups.
+- Markers and song sections.
+- Clip move, trim, resize, split, duplicate, slip edit.
+- Fades and crossfades.
+- Clip gain.
+- Time stretching and pitch shifting where supported.
+- Looping.
+- Comping and take lanes.
+- Non-destructive edits.
+- Consolidate/render clips.
+- Freeze and bounce tracks in future native implementation.
+- Track colours and custom names.
+- Multiple arrangement alternatives in future.
+
+C. CHANNEL RACK / STEP SEQUENCER
+- Instrument channels.
+- Drum/sample channels.
+- Step patterns.
+- Per-step velocity.
+- Per-step probability.
+- Per-step pitch.
+- Per-step timing/microtiming.
+- Swing.
+- Pattern duplication and variation.
+- Pattern chaining.
+- MIDI input.
+- Drag patterns into arrangement.
+- Drum pads and choke groups in future.
+
+D. PIANO ROLL
+- Draw, move, resize, duplicate, split, and delete notes.
+- Snap and quantize.
+- Velocity lane.
+- Expression lanes: modulation, pitch bend, pressure, and supported MIDI CC.
+- Scale/key highlighting.
+- Chord helper and chord inversions.
+- Arpeggiation.
+- Strum.
+- Legato.
+- Note humanization.
+- Ghost notes.
+- Note grouping.
+- Articulation lanes.
+- Multiple voice/layer editing.
+- Keyboard shortcuts and mouse/touch gestures.
+
+E. AUDIO RECORDING AND EDITING
+- Audio input selection.
+- Input monitoring where supported.
+- Record enable and monitoring controls.
+- Multiple takes.
+- Loop recording.
+- Comping.
+- Waveform display.
+- Clip gain.
+- Fades/crossfades.
+- Split, trim, slip, duplicate.
+- Non-destructive edits.
+- Time stretching and pitch shifting.
+- Reverse and normalize.
+- Audio-to-MIDI and pitch detection as future advanced features.
+- Sample editor with trim, markers, loop points, and region management.
+
+F. BROWSER / LIBRARY
+Categories:
+- Projects.
+- Instruments.
+- Effects.
+- Presets.
+- Samples.
+- Loops.
+- MIDI.
+- Sound banks.
+- User content.
+- Downloads.
+- Favourites.
+- Recent items.
+
+Features:
+- Search and filters.
+- Preview samples.
+- Tags and metadata.
+- Favourites.
+- User folders.
+- Drag and drop.
+- Missing-file relinking.
+- Download/install management.
+- CPU and memory metadata for plugins where measurable.
+- Genre, instrument, mood, and sound-character tags.
+
+======================================================================
+7. MIXER AND AUDIO ROUTING
+======================================================================
+
+Create a professional mixer with:
+- Master channel.
+- Audio and instrument channels.
+- Insert effects.
+- Send/return channels.
+- Buses and subgroups.
+- Sidechain routing.
+- Pre-fader and post-fader sends.
+- Parallel processing.
+- Channel volume and pan.
+- Mute and solo.
+- Input/output selection.
+- Stereo/mono and multichannel support as engine permits.
+- Peak and loudness metering.
+- Track grouping.
+- Automation.
+- Plugin delay compensation in the native engine.
+- Freeze/bounce workflow.
+- Routing graph for advanced users.
+
+Provide two views:
+1. SIMPLE CHAIN: a clear linear effect chain with reorderable modules.
+2. ADVANCED ROUTING: a node/graph view for complex routing and parallel processing.
+
+EFFECT SLOT ACTIONS:
+- Add.
+- Replace.
+- Reorder.
+- Bypass.
+- Enable/disable.
+- Duplicate.
+- Copy/paste state.
+- Save preset.
+- Automate parameter.
+- Remove.
+- Move to another channel.
+- Open plugin UI.
+
+======================================================================
+8. NATIVE INSTRUMENTS
+======================================================================
+
+Build an extensible instrument architecture. Initial instruments should be practical and playable, not empty mockups.
+
+Initial instrument families:
+- Synthesizer.
+- Sampler.
+- Drum machine.
+- Piano/electric piano.
+- Bass.
+- Plucked instruments.
+- Guitar.
+- Strings.
+- Brass.
+- Saxophone.
+- Choir/voice textures.
+- Organ.
+- Pads.
+- African/Nigerian percussion collections.
+
+Instrument engine types to investigate:
+- Sample playback.
+- Wavetable synthesis.
+- Subtractive synthesis.
+- FM synthesis.
+- Granular synthesis.
+- Physical modelling.
+- Hybrid synthesis.
+
+Realistic acoustic instruments require carefully recorded multisamples, velocity layers, round robins, articulations, release samples, expression controls, and sound design. Do not claim realism from a basic oscillator or one sample.
+
+Instrument UI:
+- Simple macro controls first.
+- Advanced tab for detailed parameters.
+- Preset browser.
+- MIDI mapping.
+- Automation support.
+- CPU/memory status where measurable.
+- Save/load instrument state.
+- Sample and articulation management.
+
+======================================================================
+9. NATIVE EFFECTS
+======================================================================
+
+Build native effects as first-class plugins, not merely hard-coded mixer features.
+
+Initial effects:
+- Parametric EQ.
+- Compressor.
+- Limiter.
+- Gate/expander.
+- De-esser.
+- Saturation.
+- Distortion.
+- Transient shaper.
+- Reverb.
+- Delay.
+- Chorus.
+- Flanger.
+- Phaser.
+- Stereo width/imaging.
+- Filter.
+- Pitch shifter.
+- Vocal pitch correction.
+- Formant processor.
+- Vocal doubler.
+- Vocal ensemble.
+- Metering and analysis tools.
+
+Each effect should support:
+- Real-time processing in the eventual native engine.
+- Automation.
+- Presets.
+- Save/recall state.
+- Bypass.
+- Wet/dry where appropriate.
+- Parameter ranges and units.
+- Undo/redo integration where practical.
+- Accessible controls and tooltips.
+- CPU-safe processing.
+- Oversampling options where appropriate.
+- Correct latency reporting in the native engine.
+
+Do not implement effects by blocking the UI thread. Browser prototypes should use Web Audio nodes or AudioWorklet/WASM where appropriate.
+
+======================================================================
+10. SIGNATURE FEATURE: VOCAL STUDIO AND CHOIR BUILDER
+======================================================================
+
+This is a central differentiator of Grape Studio.
+
+Design an original vocal-production suite capable of helping producers create lush, wide, rich, layered harmonies and choir-like textures from a limited number of recordings. The intended use includes Nigerian Afrobeats and related styles, but the tools must remain versatile across genres.
+
+Do not copy a specific artist's recording, melody, voice, or proprietary preset. Treat artist references as broad stylistic context only.
+
+The system has TWO DISTINCT, CONNECTED COMPONENTS:
+
+A. VOCAL CHOIR BUILDER
+A guided tool for generating and shaping multiple vocal layers from recorded audio.
+
+B. MANUAL VOCAL ARRANGEMENT EDITOR
+A note-based editor where the producer manually creates, duplicates, edits, and arranges individual vocal voices and harmonies.
+
+The manual editor is essential. Do not reduce the idea to a one-button chorus effect.
+
+A. VOCAL CHOIR BUILDER WORKFLOW
+1. Select a recorded vocal.
+2. Analyze pitch and timing.
+3. Detect notes and phrase boundaries where possible.
+4. Let the user correct the detected notes.
+5. Choose harmony/voice roles.
+6. Generate editable voice lanes.
+7. Apply controlled independent performance variation.
+8. Adjust formants and vocal character.
+9. Set register, timing, dynamics, vibrato, and stereo placement.
+10. Preview and render layers.
+11. Route layers to individual tracks or a vocal bus.
+12. Continue editing manually.
+
+B. MANUAL VOCAL ARRANGEMENT EDITOR
+Display:
+- Original vocal waveform.
+- Detected melody notes.
+- Harmony note lanes.
+- Individual voice lanes.
+- Rendered audio waveforms.
+- Pitch and expression curves.
+
+Allow users to:
+- Draw notes.
+- Move and resize notes.
+- Duplicate voice parts.
+- Transpose by interval or octave.
+- Create chord-based harmonies.
+- Select notes individually or by phrase.
+- Change note lengths.
+- Adjust timing.
+- Adjust dynamics.
+- Edit pitch transitions.
+- Add vibrato and expression.
+- Change formants.
+- Pan and set levels per voice.
+- Mute/solo each voice.
+- Render or freeze individual voices.
+- Keep the source vocal unchanged.
+
+Example voice roles:
+- Lead.
+- Upper harmony.
+- Lower harmony.
+- Octave up.
+- Octave down.
+- Unison double.
+- Chord tone.
+- Background pad-like vocal.
+- Call-and-response.
+- Ad-lib.
+- Phrase-ending response.
+
+HUMANIZATION:
+Do not simply randomize every parameter. Provide controlled, musically meaningful variation:
+- Independent pitch drift.
+- Small timing offsets.
+- Formant differences.
+- Vibrato depth/rate variation.
+- Dynamic variation.
+- Phrase and breath handling.
+- Consonant alignment.
+- Vowel-aware processing where technically possible.
+- Stereo placement.
+- Articulation differences.
+- Independent phrase starts and ends.
+
+Provide macro styles such as:
+- Tight choir.
+- Wide choir.
+- Soft background harmony.
+- Powerful unison.
+- Gospel-inspired stack.
+- Call-and-response.
+- Octave reinforcement.
+- Loose ensemble.
+
+These are editable starting points, not claims that one voice can perfectly become multiple real human singers.
+
+IMPORTANT REALISM LIMITATION:
+DSP can create convincing layers and useful production effects, but cannot fully reproduce the independent performances, consonants, breaths, vowel shapes, phrasing, and emotional differences of separately recorded singers. Encourage real additional takes where authenticity is important. Clearly distinguish synthetic layers from recorded performances.
+
+NATIVE VOCAL EFFECTS:
+1. Vocal Tune
+   - Pitch detection.
+   - Scale/key selection.
+   - Correction speed.
+   - Note transitions.
+   - Humanization.
+   - Pitch display and manual editing.
+
+2. Harmony Builder
+   - Interval and chord-based harmonies.
+   - Manual note editing.
+   - Voice lanes.
+   - Register controls.
+   - Voice leading assistance.
+   - MIDI export or internal note representation.
+
+3. Vocal Doubler
+   - Controlled timing and pitch differences.
+   - Stereo width.
+   - Modulation.
+   - Independent layer levels.
+
+4. Formant Studio
+   - Formant shifting independent of pitch where possible.
+   - Voice-character shaping.
+   - Preserve intelligibility and avoid unnatural artifacts.
+
+5. Vocal Ensemble
+   - Multiple voice layers.
+   - Per-voice tuning, timing, dynamics, pan, and modulation.
+   - Humanization controls.
+   - Voice count and CPU-quality modes.
+
+6. Vocal Space
+   - Reverb.
+   - Delay.
+   - Early reflections.
+   - Stereo placement.
+   - Width and depth.
+
+7. Supporting effects
+   - EQ.
+   - Compression.
+   - De-essing.
+   - Gate.
+   - Saturation.
+   - Chorus.
+   - Delay.
+   - Reverb.
+   - Stereo imaging.
+   - Limiting.
+
+SUGGESTED STARTER VOCAL CHAIN:
+Input gain/noise cleanup -> pitch/timing correction -> de-essing -> EQ -> compression -> saturation -> doubling/harmonies -> spatial effects -> vocal bus processing.
+
+This is a flexible suggestion, not a fixed mandatory chain. Users must be able to reorder, bypass, parallel-route, and automate modules.
+
+======================================================================
+11. PLUGIN CAPTURE & CONVERT
+======================================================================
+
+This feature is inspired by the CPU-saving use case of Image-Line DirectWave.
+
+GOAL:
+Allow a user to capture the output of an external instrument plugin across a planned range of notes and performance conditions, then create a native multisample instrument package. After verifying the conversion, the user can disable the original CPU-heavy plugin and play the captured instrument using Grape Studio's native sampler engine.
+
+Do not claim that the converted instrument is mathematically or sonically identical in all circumstances. It is an approximation based on captured audio.
+
+INSTRUMENT CAPTURE WORKFLOW:
+1. Select a supported external instrument.
+2. Open Plugin Capture & Convert.
+3. Choose note range.
+4. Choose sample spacing/key-zone plan.
+5. Choose velocity layers.
+6. Choose number of round-robin repetitions.
+7. Choose articulations to capture if accessible.
+8. Choose note hold duration.
+9. Choose release-tail duration.
+10. Choose sample rate, bit depth, and channel format.
+11. Choose whether to capture dry output or output with selected effects.
+12. Estimate capture time and resulting storage.
+13. Run capture.
+14. Analyze and map samples.
+15. Edit zones, root notes, loops, and release settings.
+16. Preview the resulting instrument.
+17. Compare against original.
+18. Save as a native Grape Studio instrument package.
+19. Offer a safe option to disable the original plugin only after the user confirms the converted instrument works.
+
+ADVANCED CAPTURE FEATURES:
+- Key zones.
+- Velocity layers.
+- Round robin.
+- Release samples/tails.
+- Loop detection and loop editing.
+- Root-note detection.
+- Sample trimming.
+- Normalization.
+- Stereo/mono.
+- Sample-rate and bit-depth settings.
+- Articulation groups.
+- Sustain and release behaviour.
+- Pitch and filter mapping.
+- Modulation mapping where meaningful.
+- Sample naming and metadata.
+- Dry/wet capture modes.
+- Capture report and quality checks.
+- Storage estimate.
+- CPU comparison estimate where measurable.
+
+QUALITY/CPU TRADE-OFFS:
+- More notes and velocity layers generally improve fidelity but increase storage and capture time.
+- Sparse sampling requires more pitch shifting and may sound less natural.
+- Captured effects may be baked into samples and no longer independently editable.
+- Continuous modulation and dynamic synthesis behaviour may not be preserved.
+- Round robins reduce repetitive sample triggering.
+- Articulations must be captured separately if they are to remain available.
+
+EFFECT CAPTURE:
+Treat effect capture separately. Rendering audio through an effect produces processed audio, not a fully editable real-time effect plugin. A true editable effect must be implemented as a native DSP plugin.
+
+LEGAL/TECHNICAL CAUTION:
+Only capture plugins and content the user is authorized to use. Respect plugin licenses, copy protection, terms, and intellectual-property rights. Do not bypass licensing or technical protections. The feature should capture normal audible output through an authorized signal path, not extract protected internal assets or source code.
+
+======================================================================
+12. NATIVE PLUGIN FORMAT AND DEVELOPER ECOSYSTEM
+======================================================================
+
+Grape Studio must eventually support its own plugin format for BOTH instruments and effects.
+
+Use a portable shared DSP core with platform-specific adapters:
+- Desktop native adapter.
+- Mobile native adapter.
+- Browser WebAssembly + AudioWorklet adapter where appropriate.
+
+A possible package extension is .grapepx or another final extension to be decided. Treat any extension as provisional until a formal format is designed.
+
+A plugin package may contain:
+- Manifest and metadata.
+- Plugin category: instrument, effect, MIDI effect, utility, or container.
+- DSP binary/module for supported platforms.
+- UI assets or declarative UI description.
+- Parameter definitions.
+- Automation metadata.
+- Presets.
+- Sample resources.
+- Version and compatibility declarations.
+- Licensing and developer information.
+- Capability declarations.
+
+PLUGIN HOST REQUIREMENTS:
+- Parameter automation.
+- State save/restore.
+- Preset management.
+- MIDI input and output where relevant.
+- Audio input/output bus declarations.
+- Latency reporting.
+- Sample-rate changes.
+- Block-size changes.
+- Thread-safe processing.
+- Plugin scanning and validation.
+- Crash isolation/sandboxing.
+- CPU and memory monitoring.
+- Plugin version management.
+
+THIRD-PARTY COMPATIBILITY:
+- Investigate VST3 hosting for desktop as an optional bridge.
+- Investigate Audio Units for Apple platforms if appropriate.
+- Do not assume VST3 can execute in browser or mobile environments.
+- Investigate CLAP and other formats as future compatibility options.
+- Use only properly licensed SDKs and follow relevant terms.
+- Build a developer SDK, example plugins, documentation, and validation tools.
+
+======================================================================
+13. AUDIO ENGINE ARCHITECTURE
+======================================================================
+
+This is a long-term engineering requirement. Do not fake it with UI-only code.
+
+The eventual engine needs:
+- Low-latency audio I/O.
+- Audio graph and routing.
+- MIDI event scheduling.
+- Sample-accurate automation where practical.
+- Real-time-safe processing.
+- Plugin hosting.
+- Buffer management.
+- Latency compensation.
+- Offline rendering.
+- Multichannel support.
+- Sample-rate conversion.
+- Audio file decoding/encoding.
+- Thread-safe communication between UI and audio engine.
+- Crash recovery and project autosave.
+
+TECHNOLOGY INVESTIGATION:
+- C++ or Rust for portable DSP core.
+- Platform-specific native audio APIs for desktop and mobile.
+- Web Audio API, AudioWorklet, and WebAssembly for browser.
+- Shared DSP algorithms across platforms.
+- Separate UI and audio processing threads.
+- No memory allocation, blocking I/O, locks with unpredictable waits, or UI operations in real-time audio callbacks.
+- Profiling and automated audio tests.
+
+The first browser prototype may use browser-native audio facilities. Clearly document which parts must later be replaced or supplemented by a native engine.
+
+======================================================================
+14. PROJECT FORMAT, FILES, AND RELIABILITY
+======================================================================
+
+Design a versioned project format that can store:
+- Tempo and time signature.
+- Tracks and groups.
+- Audio and MIDI clips.
+- Patterns.
+- Instrument/plugin states.
+- Mixer and routing graph.
+- Automation.
+- Markers and arrangement sections.
+- Asset references.
+- Project metadata.
+- UI workspace state.
+
+Requirements:
+- Versioned schema.
+- Safe migrations.
+- Autosave and backups.
+- Missing-file detection and relinking.
+- Portable project packaging.
+- Relative asset paths where possible.
+- No silent data loss.
+- Clear recovery after crashes.
+- Compatibility checks before opening newer project versions.
+
+Use an efficient structured representation such as JSON for an early prototype, but plan for a robust packaged project container with binary assets and versioned metadata as the product matures.
+
+======================================================================
+15. EXPORT, MASTERING, AND DELIVERY
+======================================================================
+
+Eventually support:
+- WAV.
+- AIFF where platform/library support permits.
+- FLAC where supported.
+- MP3 where licensing and codec availability permit.
+- MIDI export.
+- Full mix.
+- Stems.
+- Selected time range.
+- Individual tracks.
+- Sample rate and bit depth options.
+- Dither options.
+- Normalization.
+- Loudness measurement.
+- Peak and true-peak measurement.
+- Export presets.
+- Offline rendering.
+- Render queue.
+
+Do not show a format as available unless the current build can actually encode it.
+
+======================================================================
+16. CLOUD, COLLABORATION, AND MARKETPLACE
+======================================================================
+
+These are future ecosystem capabilities, not prerequisites for the first prototype.
+
+Possible future services:
+- Optional account and cloud backup.
+- Project sync between devices.
+- Shareable project copies.
+- Collaboration and comments.
+- Preset and sample marketplace.
+- Native instrument/effect marketplace.
+- Plugin developer profiles.
+- Plugin signing and validation.
+- Content updates.
+- Versioned downloads.
+- Optional paid libraries and subscriptions.
+
+Keep the core DAW functional offline. Never make a cloud account mandatory for opening a locally saved project.
+
+======================================================================
+17. ACCESSIBILITY, USABILITY, AND LEARNING
+======================================================================
+
+Include:
+- Tooltips.
+- Searchable commands.
+- Keyboard shortcuts.
+- Undo/redo.
+- Clear focus indicators.
+- Adjustable text and UI scaling.
+- High-contrast option.
+- Colour-independent status indicators.
+- Screen-reader labels where supported.
+- Touch-friendly controls.
+- Onboarding project.
+- Interactive tutorials.
+- Contextual help.
+- Beginner and advanced modes.
+- Customizable workspaces.
+
+Beginner mode should simplify presentation, not remove underlying capabilities or lock users out of professional features.
+
+======================================================================
+18. TESTING AND QUALITY REQUIREMENTS
+======================================================================
+
+For every implemented feature:
+- Test normal use.
+- Test edge cases.
+- Test empty states.
+- Test invalid input.
+- Test undo/redo.
+- Test save/reload persistence.
+- Test responsive layouts.
+- Test keyboard and touch interactions.
+- Test audio start/stop and device changes where supported.
+- Test CPU and memory behaviour.
+- Test long sessions.
+- Test project recovery.
+
+For audio features:
+- Use deterministic test signals.
+- Check clipping and gain staging.
+- Check latency.
+- Check sample-rate changes.
+- Check channel routing.
+- Check plugin state recall.
+- Check automation.
+- Compare offline and real-time rendering where applicable.
+
+Do not claim professional-grade audio quality without listening tests and measurements.
+
+======================================================================
+19. IMPLEMENTATION RULES FOR GOOGLE AI STUDIO
+======================================================================
+
+Work incrementally. Do not generate an enormous, fragile application in one response.
+
+Before writing code:
+1. Inspect the current project and its framework.
+2. Identify existing files and dependencies.
+3. Preserve working code unless there is a clear reason to change it.
+4. Propose a concise architecture and component structure.
+5. Identify which requested features can truly work in the current runtime.
+
+Then implement in small, coherent milestones.
+
+For every milestone:
+- State the scope.
+- Implement the feature.
+- Run available checks/builds.
+- Fix errors.
+- Verify the actual interactions.
+- Summarize what works.
+- List what remains a placeholder.
+- Avoid claiming success if it has not been tested.
+
+Do not:
+- Replace working functionality with static mockups.
+- Create buttons that do nothing.
+- Use fake meters that animate without audio data while presenting them as real audio meters.
+- Claim a plugin is processing audio if it is only a visual panel.
+- Claim real-time recording if no audio input path exists.
+- Claim VST hosting without a real native host.
+- Claim a production-grade DAW from a browser-only prototype.
+- silently discard user projects or data.
+- hard-code demo data as if it were user-created content.
+
+If the environment cannot implement native audio, build the best honest browser prototype and clearly define the native engine interfaces that will be required later.
+
+Keep the code modular:
+- App shell and navigation.
+- Project model/state.
+- Timeline/arrangement.
+- Piano Roll.
+- Step Sequencer.
+- Browser/library.
+- Mixer.
+- Plugin UI/host abstraction.
+- Audio engine adapter.
+- Vocal tools.
+- Capture & Convert workflow.
+- Persistence and file management.
+
+Separate UI state from audio-engine state. Use a command/action model for editing so undo/redo can be implemented consistently.
+
+======================================================================
+20. DEVELOPMENT MILESTONES
+======================================================================
+
+MILESTONE 1 — INTERACTIVE DAW FOUNDATION
+- Original Grape Studio interface.
+- Responsive desktop/mobile layouts.
+- Project shell and transport UI.
+- Track management.
+- Arrangement timeline.
+- Editable clips.
+- Piano Roll.
+- Step Sequencer.
+- Browser/library.
+- Mixer interface.
+- Undo/redo.
+- Save/load for the supported prototype data model.
+
+MILESTONE 2 — FUNCTIONAL BROWSER AUDIO
+- Audio playback using supported browser APIs.
+- Basic sample instrument.
+- Basic synthesizer.
+- Basic EQ/filter/gain/delay/reverb where feasible.
+- Mixer signal routing.
+- Audio meters based on real signal data.
+- Clearly documented limitations.
+
+MILESTONE 3 — RECORDING AND EDITING
+- Audio input and recording where supported.
+- Waveform editing.
+- Takes and comping foundation.
+- Clip gain and fades.
+- MIDI input and recording where supported.
+
+MILESTONE 4 — NATIVE ENGINE DESIGN
+- Formal audio engine specification.
+- Native audio adapters.
+- Real-time DSP architecture.
+- Project persistence and recovery.
+- Latency and automation design.
+
+MILESTONE 5 — NATIVE PLUGINS
+- Plugin format.
+- Instrument/effect APIs.
+- Host and SDK.
+- Sample instruments and core effects.
+- Presets and automation.
+
+MILESTONE 6 — PLUGIN CAPTURE & CONVERT
+- External instrument capture workflow.
+- Sample mapping.
+- Velocity and round-robin layers.
+- Release tails and loop editing.
+- Native instrument package generation.
+- Comparison and CPU/storage estimates.
+
+MILESTONE 7 — VOCAL STUDIO
+- Pitch detection and correction.
+- Harmony note editor.
+- Voice lanes.
+- Manual duplication and note editing.
+- Formant and timing variation.
+- Vocal Ensemble.
+- Vocal bus and effects.
+- Performance and quality testing.
+
+MILESTONE 8 — DESKTOP, MOBILE, BROWSER ECOSYSTEM
+- Platform adapters.
+- Shared project portability.
+- Mobile interaction refinement.
+- Browser performance improvements.
+- Optional cloud sync and collaboration.
+- Plugin marketplace and developer ecosystem.
+
+======================================================================
+21. FIRST TASK: START MILESTONE 1
+======================================================================
+
+Begin with MILESTONE 1 only.
+
+First inspect the current Google AI Studio project and determine its actual framework and available runtime. Then propose a short implementation plan and build the interactive Grape Studio foundation.
+
+The first screen should look and feel like a credible professional DAW:
+- Top transport bar.
+- Left Browser.
+- Central Arrangement timeline.
+- Track headers.
+- Contextual Inspector.
+- Mixer panel that can be opened.
+- Piano Roll panel that can be opened.
+- Step Sequencer panel that can be opened.
+- Responsive mobile navigation.
+
+Use sensible demo content only as clearly identified starter/demo content. Let users add, edit, rename, move, duplicate, and delete actual project objects.
+
+Make the interface coherent and polished. Ensure the main controls have real interactions. Add keyboard shortcuts for common actions where feasible. Save and restore project data using the persistence mechanism available in the environment.
+
+Do not start by attempting VST hosting, full DirectWave conversion, production-grade pitch correction, or a complete native audio engine. Define clean interfaces and extension points for those future systems, but do not misrepresent placeholders as completed technology.
+
+At the end of Milestone 1, provide:
+1. What was implemented.
+2. What was tested.
+3. What is genuinely functional.
+4. What is currently a prototype or placeholder.
+5. Known limitations.
+6. The recommended next milestone.
+
+======================================================================
+22. FINAL PRODUCT DEFINITION
+======================================================================
+
+Grape Studio is intended to become a professional, cross-platform DAW and audio-production ecosystem.
+
+Its defining pillars are:
+1. A full-featured music production environment.
+2. Its own native instruments and effects.
+3. A portable plugin format and developer ecosystem.
+4. A CPU-saving instrument capture-and-convert system.
+5. A powerful, editable vocal harmony and choir-production suite.
+6. A user-friendly interface that makes professional workflows easier to understand.
+7. Desktop, mobile, and browser experiences built around a shared project system.
+
+Build this carefully, incrementally, and honestly. Prioritize a stable foundation that can grow into the complete vision.
